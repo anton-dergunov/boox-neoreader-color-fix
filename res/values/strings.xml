@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">NeoReader Color Fix</string>
+    <string name="service_description">Restores colour in NeoReader. It only checks which app is in front and never reads screen content.</string>
+</resources>
