@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">NeoReader Color Fix</string>
-    <string name="service_description">Restores colour in NeoReader. It only checks which app is in front and never reads screen content.</string>
+    <string name="service_description">Restores colour in NeoReader. Android tells it when a window changes; it uses only the app and window class names, to know whether NeoReader is in front. It does not read window text or contents, and it has no internet access.</string>
 </resources>

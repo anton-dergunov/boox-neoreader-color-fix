@@ -1,4 +1,4 @@
-package com.anton.neocolorfix;
+package io.github.antondergunov.neocolorfix;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
@@ -27,7 +27,8 @@ public class ColorFixService extends AccessibilityService {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean readerInFront;
     private long openedAt;
-    private String lastError;
+    /** Not null at first, so that the first success is logged too. */
+    private String lastError = "not called yet";
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -45,7 +46,7 @@ public class ColorFixService extends AccessibilityService {
 
     /** Logs only when the outcome changes, so that a firmware change that breaks the call is visible. */
     private void enable() {
-        String err = Epd.setColorAdjust(true);
+        String err = Epd.enableColorAdjust(this);
         if (!Objects.equals(err, lastError)) Log.i(TAG, "colour adjust: " + (err == null ? "ok" : err));
         lastError = err;
     }
